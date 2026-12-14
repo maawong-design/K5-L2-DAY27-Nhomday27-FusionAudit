@@ -1,0 +1,4 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_04,cam01,,khong,2,0,LBL,Rework,"Chỉ track 5 (f0-19) và track 90 (f4-11): sửa chiều dài track 5 về 3,0-6,0 m; xóa track 90; chạy lại checker không còn cờ size_plausible/no_support"
+sequence_04,cam03,,khong,1,0,LBL,Rework,"Chỉ track 5 (f0-19): sửa chiều dài về 3,0-6,0 m; chạy lại checker không còn cờ size_plausible"
+sequence_04,cam05,,khong,2,0,LBL,Rework,"Chỉ track 5 (f0-19) và track 90 (f4-11): sửa chiều dài track 5 về 3,0-6,0 m; xóa track 90; chạy lại checker không còn cờ size_plausible/no_support"

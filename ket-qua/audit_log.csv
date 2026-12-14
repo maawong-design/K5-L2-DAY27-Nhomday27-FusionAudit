@@ -5,3 +5,5 @@ sequence_02,1,7,cam03,P2,"xe chạy lệch 8,1 px đầu chuỗi dò lệch đ�
 sequence_01,7,6,cam03,P1,"Mốc trước cờ calib_step cam03, đối chiếu xe đỗ và xe chạy","Track 6 (đỗ) lệch 1,73 px; track 7 (chạy) lệch 3,03 px. Cả hai là mức nền thấp trước frame 8."
 sequence_01,8,6,cam03,P1,"Kiểm cờ calib_step cam03, frame bắt đầu 8–19; so với frame 7","ĐÚNG: track 6 (đỗ) tăng 1,73→19,21 px và track 7 (chạy) 3,03→23,64 px; cả hai cùng dời mạnh, không chỉ xe chạy. Phù hợp lỗi hiệu chuẩn."
 sequence_01,10,3,cam03,P1,"Kiểm cờ size_drift track 3, frame 10–19","ĐÚNG: track gần như đứng yên nhưng chiều dài cuboid tăng 4,35→5,44 m tại frame 10 (+25%) và giữ đến frame 19; xác nhận size_drift."
+sequence_04,7,5,cam05,P4,"Kiểm cờ size_plausible track 5, frame 0–19","ĐÚNG: box dài 9,50 m, dài hơn hẳn thân xe; điểm LiDAR chỉ trải khoảng 4,8 m. Lỗi kích thước nhãn (LBL)."
+sequence_04,7,90,cam05,P4,"Kiểm cờ no_support track 90, frame 4–11; cùng ảnh với track 5","ĐÚNG: trong box không có xe; 0 điểm LiDAR ở cả 8 frame. Box ma (LBL, có thể MDL)."
