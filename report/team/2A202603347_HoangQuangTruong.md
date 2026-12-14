@@ -8,29 +8,30 @@
 
 ## 2. Đóng góp và nhận định
 
-Tôi tổng hợp ba lượt đối chứng do P2 gửi và đối chiếu với tám cờ của nhóm. Sequence 02 không có cờ, vì vậy ba lượt này tiêu ngân sách xem ảnh nhưng không làm tăng số cờ đã kiểm. Tôi tách hai số đếm trong bảng kết quả để nhóm tránh ghi nhầm precision là 3/3.
+Tôi đối chiếu sáu lượt trong nhật ký với tám cờ của nhóm. P1 dùng một ảnh làm mốc và hai ảnh kiểm cờ, ghi nhận đúng 2/2 cờ. P2 xem ba ảnh đối chứng trên sequence 02, nơi checker không báo cờ. Vì thế mẫu số precision hiện là 2 dù quỹ đã dùng 6 lượt. Các cột xác nhận trong tệp cờ vẫn chờ P2 cập nhật.
 
 **Ngưỡng đề xuất giữ lại.** Trong 40 track đủ 20 frame, 24 track chậm có tốc độ trung vị cao nhất 0,75 m/s và 16 track nhanh có tốc độ thấp nhất 6,77 m/s. Mốc 1 m/s do P1 đề xuất nằm giữa hai nhóm. Với sequence 03, mốc này xếp track 1–6 vào nhóm đỗ và 7–10 vào nhóm chạy. Track 90 của sequence 04 chỉ có 8 frame nên không nằm trong mẫu 40 track.
 
 **Điều chỉnh nhận định.** Nếu chỉ xếp theo độ lệch, track 8 ở frame 10 của sequence 02 đáng nghi nhất với 18,7 px. Theo P2, xe ở cách khoảng 4 m, bị cắt mép dưới nhưng khung vẫn bám thân xe. Vì vậy tôi chuyển trọng tâm từ độ lệch lớn nhất của một xe sang so sánh xe chạy với xe đỗ trong cùng ảnh qua nhiều frame.
 
-**Cờ cần xác minh trên CVAT.** Chưa có lượt P3 được xác nhận. Bốn cờ dưới đây là kết quả của checker. Cột cuối nêu cách kiểm, chưa phải kết luận quan sát.
+**Kiểm tra bốn cờ trên dữ liệu CVAT Job 1.** Tôi đối chiếu 200 cuboid, 60 bộ thông số camera và 20 tệp LiDAR của sequence 03. Bảng dưới ghi kết quả kiểm tra bằng số liệu. Chưa có lượt xem ảnh P3 trong nhật ký.
 
-| Vị trí | Bằng chứng định lượng | Cách phân biệt nguyên nhân |
+| Cờ | Kết quả đo | Nhận định cần đối chiếu trên ảnh |
 | --- | --- | --- |
-| cam05, frame 0–9 | Chênh lệch xe chạy trừ xe đỗ 9,7 px, vượt ngưỡng 3,7 px | Frame 5, xe đỗ 6 lệch 2,39 px và xe chạy 7 lệch 10,64 px. Kiểm tra hai xe trên cùng ảnh, so với frame 10 để nhận diện lệch đồng bộ. |
-| Track 2, frame 6–9 | Yaw nhảy 180°, tốc độ trung vị 0,48 m/s | Yaw đổi từ −180° sang 0° tại frame 6 và trở lại −180° tại frame 10. So hướng đầu xe với cuboid vì đường bao có thể giữ nguyên. |
-| Track 4 và 6, frame 11→12 | Cả hai cùng đạt 84 m/s trong một bước, trong khi trung vị chỉ 0,55 và 0,45 m/s | Giữ ID thì mỗi tâm nhảy khoảng 8,45 m trong 0,1 s. Ghép chéo 4→6 còn 0,099 m và 6→4 còn 0,061 m. Ở frame 12 hai hộp vẫn có 375 và 365 điểm LiDAR. Ưu tiên kiểm tra đổi ID trên cam01. |
+| cam05, frame 0–9 | Chênh lệch giữa hai nhóm xe là 9,67 px. Khi so phát hiện 2D tại t với cuboid tại t+2, trung vị sai lệch xe chạy giảm từ 10,02 còn 1,58 px trên 23 mẫu. | Cả 23 mẫu đều cải thiện trên cam05. Không mẫu nào cải thiện trên cam01 và cam03. Nghi lệch đồng bộ khoảng 0,2 giây. |
+| Track 2, frame 6–9 | Yaw đổi từ −180° sang 0° tại frame 6 rồi về −180° tại frame 10. Hộp chứa 363–388 điểm LiDAR trong đoạn bị báo. | Nghi lật hướng nhãn. Cần so đầu xe với hướng cuboid vì đường bao có thể giữ nguyên. |
+| Track 4, frame 11→12 | Tốc độ 84,46 m/s. Tâm chiếu trên cam01 dịch từ x = 718 đến 787 px. Tâm 3D cũ chỉ cách tâm mới của track 6 khoảng 0,099 m trên mặt phẳng ngang. | Kiểm tra xe phía trái có chuyển từ ID 4 sang 6 hay không. |
+| Track 6, frame 11→12 | Tốc độ 84,44 m/s. Tâm chiếu dịch ngược từ x = 787 về 722 px. Ghép sang track 4 chỉ lệch 0,061 m. | Hai hộp đổi cả vị trí lẫn chiều dài cho nhau. Nghi cùng một lỗi đổi ID, cần kết luận riêng cho từng cờ. |
 
 **Dấu hiệu phân biệt đáng tin nhất.** So sánh hai nhóm xe trên cùng camera qua mốc chuyển tiếp. Ở 01/cam03, cả hai nhóm cùng tăng khoảng 18 px từ frame 7 sang 8. Ở 03/cam05, trung vị theo frame của xe đỗ chỉ thay đổi từ 2,06 lên 2,29 px giữa hai nửa chuỗi, trong khi xe chạy giảm từ 12,62 xuống 4,68 px. Trường hợp đầu nghi hiệu chuẩn, trường hợp sau nghi đồng bộ.
 
 ## 3. Bằng chứng và điều phối
 
-- [Nhật ký](../../ket-qua/audit_log.csv), dòng 2–4 — P2 xem ảnh, P3 ghi lại. Ba tổ hợp ảnh khác nhau, mỗi track một lượt.
+- [Nhật ký](../../ket-qua/audit_log.csv), dòng 2–4 — P2 xem ảnh, P3 ghi lại. Dòng 5–7 do P1 bổ sung. Tôi tính lại các độ lệch ở frame 7 và 8, đối chiếu chiều dài track 3 và lưu ý hộp chiếu bị cắt ở mép cam03.
 - [Bảng kiểm](../../ket-qua/check_report.md) — tổng hợp bốn sequence, nêu lý do giữ ngưỡng và phân biệt cờ với lượt đối chứng.
 - [Cờ 03](../../ket-qua/flags_03.csv), dòng 2–5 và [sức khỏe 03](../../ket-qua/track_health_03.csv) — đối chiếu tốc độ, yaw và khoảng frame trước khi xem ảnh.
 - Mốc 40 phút kiểm ngưỡng cùng P1. Mốc 80 phút đối chiếu nhật ký với P2 và kiểm checkpoint trước khi khóa. Mốc 95 phút kiểm kết quả hold-out sau khóa. Mốc 135 phút chuyển tình trạng chưa xác minh cho P4 để giữ Hold và nêu điều kiện kiểm lại.
-- AI hỗ trợ tổng hợp CSV, đọc mã và soạn báo cáo. Đã chạy lại checker trên 01–04 và đối chiếu đủ 8 tệp kết quả. Các số đo P2 tính lại lần lượt là 18,72 px, 7,56 px và 8,10 px. Cần người xem xác minh các cờ trên CVAT trước khi tính precision. Không đưa ảnh vào AI.
+- AI hỗ trợ tổng hợp CSV, đọc mã và soạn báo cáo. Đã chạy lại checker trên 01–04 và đối chiếu đủ 8 tệp kết quả. Các số đo P2 tính lại lần lượt là 18,72 px, 7,56 px và 8,10 px. Chỉ tính các cờ có kết luận từ người xem trong nhật ký. Không đưa ảnh vào AI.
 
 ## 4. Exit ticket
 
