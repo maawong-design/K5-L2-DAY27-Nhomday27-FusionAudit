@@ -6,3 +6,7 @@ sequence_01,7,6,cam03,P1,"Mốc trước cờ calib_step cam03, đối chiếu x
 sequence_01,8,6,cam03,P1,"Kiểm cờ calib_step cam03, frame bắt đầu 8–19; so với frame 7","ĐÚNG: track 6 (đỗ) tăng 1,73→19,21 px và track 7 (chạy) 3,03→23,64 px; cả hai cùng dời mạnh, không chỉ xe chạy. Phù hợp lỗi hiệu chuẩn."
 sequence_01,10,3,cam03,P1,"Kiểm cờ size_drift track 3, frame 10–19","ĐÚNG: track gần như đứng yên nhưng chiều dài cuboid tăng 4,35→5,44 m tại frame 10 (+25%) và giữ đến frame 19; xác nhận size_drift."
 sequence_04,7,5,cam05,P4,"Kiểm size_plausible track 5 (frame 0–19) và no_support track 90 (frame 4–11) trên cùng ảnh","Track 5 — ĐÚNG: box dài 9,50 m, dài hơn hẳn thân xe; điểm LiDAR chỉ trải khoảng 4,8 m. Lỗi kích thước nhãn (LBL). Track 90 — ĐÚNG: trong box không có xe; 0 điểm LiDAR ở cả 8 frame. Box ma (LBL, có thể MDL)."
+sequence_03,6,8,cam05,P3,"Kiểm moving_only, so xe chạy 8 với xe đỗ 6","ĐÚNG — lệch đồng bộ. Số đo đối chiếu của xe 8 là 24,48 px, xe 6 là 3,41 px."
+sequence_03,6,2,cam01,P3,"Kiểm yaw_flip, so hướng hộp với đầu xe",ĐÚNG — track 2 đảo hướng. Yaw thay đổi 180° ở frame 6.
+sequence_03,11,4,cam01,P3,Lấy mốc cho hai cờ implied_speed của track 4 và 6,"Trước bước nhảy, track 4 ở bên trái track 6. Dùng hai xe này đối chiếu frame 12."
+sequence_03,12,6,cam01,P3,Đối chiếu ID hai xe với frame 11,"ĐÚNG cả hai cờ implied_speed — hai xe đổi ID 4 và 6 cho nhau. Tốc độ tính theo ID lần lượt 84,46 và 84,44 m/s."
