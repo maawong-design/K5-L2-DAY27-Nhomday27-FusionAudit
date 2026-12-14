@@ -1,1 +1,4 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_02,10,8,cam03,P2,"xe chạy lệch 18,7 px lớn nhất seq02",lệch ít khớp thân xe; số đo cao do xe cách 4 m bị cắt mép dưới ảnh
+sequence_02,11,1,cam05,P2,"xe đỗ lệch cao nhất 7,6 px làm mốc calib",lệch ít khớp; không có lỗi calib cam05
+sequence_02,1,7,cam03,P2,"xe chạy lệch 8,1 px đầu chuỗi dò lệch đồng bộ","xe ở mép phải và chồng track 9 nên nhìn lệch; track 8 (chạy) và 4, 6 (đỗ) cùng ảnh đều khớp → không lệch đồng bộ"
