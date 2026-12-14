@@ -13,7 +13,7 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
+|   1 | Mai Văn Phong | 2A202603256 | Chưa cung cấp | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
 |   2 | Nguyễn Nhân Thành Long | 2A202603310 | longnguyen5324@gmail.com | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
 |   3 | Hoàng Quang Trường | 2A202603347 | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
 |   4 | Bạch Sỹ Núi | 2A202603267 | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
@@ -24,9 +24,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: Chưa xác nhận trên CVAT.
+- Xe chạy track: Chưa xác nhận trên CVAT.
+- Nhân chứng đang bất đồng (nếu có): Chưa xác nhận trên giao diện CVAT; API local xác nhận phiên bản 2.84.0, còn cần mở task sequence 01 và đối chiếu frame 0.
 
 ## Cá nhân
 

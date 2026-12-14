@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng đề xuất của P1. Nhóm cùng rà soát trước khi khóa tại lock-d27.
+calib_deg: 0.5          # tiêu chí lô, không đổi
+calib_min_frames: 3     # lý do: giữ yêu cầu lệch liên tiếp ít nhất 3 frame để bỏ qua nhiễu một frame.
+moving_px: 6.0          # lý do: 10/240 frame có đủ xe đỗ/chạy vượt 6 px; cả 10 ở seq03/cam05, các camera khác tối đa 4.48 px.
+moving_speed_ms: 1.0    # lý do: 24 track đỗ nhanh nhất 0.75 m/s, 16 track chạy chậm nhất 6.77 m/s.
+size_cv: 0.05           # lý do: 39/40 track đủ 20 frame dưới 0.05; một track seq01 có size_cv 0.1111.
+yaw_jump_deg: 120       # lý do: 39/40 track đủ frame có yaw jump 0 độ; một track seq03 có jump 180 độ.
+v_max_car_ms: 50        # lý do: 767 bước liên tiếp có p95 13.17 m/s; chỉ 2 bước vượt 50, cao nhất 84.46 m/s.
+no_support_frames: 3    # lý do: seq04/track 90 thiếu 10 điểm LiDAR trong 8 frame liên tiếp; ngưỡng 3 bắt lỗi kéo dài.
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]

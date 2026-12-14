@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kế hoạch phân công nhóm bốn người cho Lab Day 27 Camera–LiDAR Fusion Audit.">
+  <title>Phân công nhóm · Lab Day 27</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172b4d;
+      --muted: #53657d;
+      --line: #d8e0ea;
+      --paper: #ffffff;
+      --wash: #f3f6fa;
+      --navy: #163b67;
+      --blue: #2463a6;
+      --teal: #137c78;
+      --amber: #8b5700;
+      --amber-bg: #fff4d6;
+      --green: #19633b;
+      --green-bg: #e9f7ee;
+      --shadow: 0 14px 38px rgba(26, 46, 75, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--wash);
+      color: var(--ink);
+      font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+    }
+    a { color: var(--blue); }
+    .page { width: min(1080px, calc(100% - 32px)); margin: 28px auto 56px; }
+    .hero {
+      padding: clamp(24px, 5vw, 54px);
+      color: white;
+      background: linear-gradient(125deg, #12345b, #246f88);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow { margin: 0 0 8px; color: #bfe5ed; font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.12; }
+    .hero p { max-width: 760px; margin: 18px 0 0; color: #e7f1f8; font-size: 1.06rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+    .chip { padding: 6px 11px; color: white; background: #ffffff20; border: 1px solid #ffffff42; border-radius: 999px; font-size: .88rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 28px; }
+    nav a { padding: 7px 11px; background: white; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .9rem; }
+    section { margin-top: 30px; }
+    h2 { margin: 0 0 14px; font-size: 1.55rem; line-height: 1.25; }
+    h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    p { margin: 8px 0; }
+    .section-intro { margin-top: -6px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card, .panel { padding: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 5px 18px rgba(26, 46, 75, .04); }
+    .person { position: relative; overflow: hidden; }
+    .person::before { position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--accent, var(--blue)); content: ""; }
+    .person-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .badge { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; color: white; background: var(--accent, var(--blue)); border-radius: 13px; font-weight: 800; }
+    .person h3 { margin: 0; }
+    .role { color: var(--muted); font-size: .92rem; }
+    .person ul, .panel ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin: 5px 0; }
+    .tag { display: inline-block; margin: 4px 4px 0 0; padding: 3px 8px; color: var(--navy); background: #eaf1f8; border-radius: 999px; font-size: .8rem; }
+    .callout { padding: 16px 18px; border-radius: 14px; }
+    .callout.warning { color: #613d00; background: var(--amber-bg); border: 1px solid #efd695; }
+    .callout.success { color: #174f32; background: var(--green-bg); border: 1px solid #bfe3cb; }
+    .callout strong { display: block; margin-bottom: 3px; }
+    .table-wrap { overflow-x: auto; background: white; border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { color: #fff; background: var(--navy); font-size: .9rem; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { white-space: nowrap; font-weight: 700; }
+    code, pre { font-family: Consolas, "SFMono-Regular", monospace; }
+    code { padding: 2px 5px; background: #edf1f6; border-radius: 5px; font-size: .9em; }
+    pre { overflow-x: auto; margin: 12px 0; padding: 15px; color: #e9f2fb; background: #142b45; border-radius: 12px; font-size: .88rem; line-height: 1.55; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .metric { padding: 15px; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; }
+    .metric b { display: block; color: var(--teal); font-size: 1.3rem; }
+    .metric span { display: block; color: var(--muted); font-size: .88rem; }
+    .checklist { list-style: none; padding: 0; }
+    .checklist li { padding-left: 28px; position: relative; }
+    .checklist li::before { position: absolute; left: 0; top: 0; width: 18px; height: 18px; border: 1.5px solid #8293a9; border-radius: 4px; content: ""; }
+    .small { color: var(--muted); font-size: .9rem; }
+    footer { margin-top: 32px; padding: 18px 0 0; color: var(--muted); border-top: 1px solid var(--line); font-size: .9rem; }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .page { width: min(100% - 20px, 1080px); margin-top: 10px; }
+      .hero { border-radius: 16px; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      .page { width: 100%; margin: 0; }
+      .hero { padding: 24px; color: var(--ink); background: white; border: 2px solid var(--navy); box-shadow: none; }
+      .hero p, .eyebrow { color: var(--muted); }
+      .chip { color: var(--navy); background: white; border-color: var(--line); }
+      nav { display: none; }
+      .card, .panel { box-shadow: none; break-inside: avoid; }
+      section { break-inside: avoid; }
+      pre { color: #111; background: #f1f3f5; border: 1px solid #ccd4de; white-space: pre-wrap; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Kế hoạch nhóm · 4 thành viên</p>
+      <h1>Lab Day 27<br>Kiểm định hợp nhất Camera–LiDAR</h1>
+      <p>Phân công theo dữ liệu sequence 01–04, lịch 180 phút, bằng chứng cần thu thập và đầu ra phải nộp. Điền tên, MSSV và email thật vào <code>TEAM.md</code> trước khi bắt đầu.</p>
+      <div class="chips">
+        <span class="chip">4 sequence × 20 frame</span>
+        <span class="chip">3 camera: cam01 · cam03 · cam05</span>
+        <span class="chip">Quỹ xem ảnh: tối đa 30 lượt</span>
+        <span class="chip">Hold-out: sequence 05</span>
+      </div>
+    </header>
+
+    <nav aria-label="Mục lục">
+      <a href="#trang-thai">Trạng thái</a>
+      <a href="#phan-cong">Phân công</a>
+      <a href="#lich">Lịch làm</a>
+      <a href="#du-lieu">Dữ liệu và lệnh</a>
+      <a href="#ban-giao">Kết quả cần đạt</a>
+    </nav>
+
+    <section id="trang-thai">
+      <h2>Trạng thái dữ liệu và môi trường</h2>
+      <div class="callout success">
+        <strong>Dữ liệu sequence 01–04 đã được kiểm tra</strong>
+        Mỗi sequence có đủ ba tệp JSON bắt buộc, 20 PCD LiDAR và 20 ảnh cho từng camera cam01, cam03, cam05. Dữ liệu đã được sao chép vào <code>data/</code>; bản ở thư mục gốc vẫn được giữ nguyên. Các tệp dữ liệu bị Git ignore theo quy định repo.
+      </div>
+      <div class="metrics">
+        <div class="metric"><b>40</b><span>track đủ 20 frame</span></div>
+        <div class="metric"><b>24 / 16</b><span>track dưới / trên 1 m/s</span></div>
+        <div class="metric"><b>1 / 40</b><span>track có size_cv ≥ 0,05</span></div>
+        <div class="metric"><b>1 / 40</b><span>track có yaw jump 180°</span></div>
+      </div>
+      <p class="small">Các số trên lấy từ bảng track-health vừa sinh. Chúng là gợi ý để nhóm chọn ngưỡng; mọi cờ cần được nhóm xác nhận bằng CVAT. Có thêm một track 8 frame trong sequence 04.</p>
+      <div class="callout warning" style="margin-top:14px">
+        <strong>Việc cần xử lý trước khi xem ảnh trên CVAT</strong>
+        CVAT local hiện là phiên bản 2.82.0; lab yêu cầu từ 2.84.0 trở lên để chiếu cuboid lên ảnh. Nâng cấp CVAT trước T1/T3. Lệnh kiểm tra dữ liệu đã qua; phần kiểm tra CVAT báo phiên bản chưa đạt.
+      </div>
+      <p>Bảng sức khỏe đã tạo: <a href="../ket-qua/track_health_01.csv">sequence 01</a> · <a href="../ket-qua/track_health_02.csv">sequence 02</a> · <a href="../ket-qua/track_health_03.csv">sequence 03</a> · <a href="../ket-qua/track_health_04.csv">sequence 04</a>.</p>
+    </section>
+
+    <section id="phan-cong">
+      <h2>Phân công từng thành viên</h2>
+      <p class="section-intro">Thay P1–P4 bằng tên thật sau khi nhóm thống nhất. Mỗi người phụ trách một sequence trên CVAT local của mình; P3 ghi audit log tập trung.</p>
+      <div class="grid">
+        <article class="card person" style="--accent:#2463a6">
+          <div class="person-head"><span class="badge">P1</span><div><h3>Trưởng guideline</h3><div class="role">Sequence phụ trách: 01</div></div></div>
+          <ul>
+            <li>Điền vai trò và thông tin nhóm trong <code>TEAM.md</code>; mở task seq01 và ghi nhận ba nhân chứng ở frame 0.</li>
+            <li>Tổng hợp cả bốn bảng track-health; chủ trì đề xuất ngưỡng và ghi một lý do cho từng ngưỡng trong <code>thresholds.yaml</code>.</li>
+            <li>Giữ <code>calib_deg: 0.5</code>; không sửa ngưỡng sau tag <code>lock-d27</code>.</li>
+            <li>Kiểm checkpoint <code>thresholds</code> trước khi nhóm chuyển sang T3.</li>
+          </ul>
+          <span class="tag">Đầu ra: TEAM.md</span><span class="tag">thresholds.yaml</span>
+        </article>
+        <article class="card person" style="--accent:#137c78">
+          <div class="person-head"><span class="badge">P2</span><div><h3>Người chạy lệnh</h3><div class="role">Sequence phụ trách: 02</div></div></div>
+          <ul>
+            <li>Chạy health/checker đúng lệnh và đúng đường dẫn; bảo đảm tên file đầu ra đúng mẫu.</li>
+            <li>Sau khi nhóm chốt ngưỡng, chạy luật trên seq01–04 và tạo các tệp <code>flags_0N.csv</code>.</li>
+            <li>Đánh dấu <code>checked=yes</code> và <code>correct=yes|no</code> trên các cờ nhóm đã xem.</li>
+            <li>Sau tag khóa, chạy sequence 05 đúng một lần và lưu <code>flags_holdout.csv</code>.</li>
+          </ul>
+          <span class="tag">Đầu ra: flags_01..04.csv</span><span class="tag">flags_holdout.csv</span>
+        </article>
+        <article class="card person" style="--accent:#8b5700">
+          <div class="person-head"><span class="badge">P3</span><div><h3>Trưởng nhật ký kiêm điều phối</h3><div class="role">Sequence phụ trách: 03</div></div></div>
+          <ul>
+            <li>Là người duy nhất cập nhật <code>audit_log.csv</code>; ghi <code>track_id</code>, reviewer, reason và finding cho mỗi lượt mở ảnh.</li>
+            <li>Theo dõi ngân sách: tối đa 30 lượt cả nhóm, 10 lượt mỗi sequence, 3 lượt mỗi track.</li>
+            <li>Canh mốc 40, 80, 95 và 135 phút; điều phối commit/tag ở phút 80.</li>
+            <li>Nhắc nhóm không mở lại ảnh đã xem trừ khi đã ghi lượt và lý do theo quy định.</li>
+          </ul>
+          <span class="tag">Đầu ra: audit_log.csv</span><span class="tag">check_report.md</span>
+        </article>
+        <article class="card person" style="--accent:#7149a1">
+          <div class="person-head"><span class="badge">P4</span><div><h3>Trưởng QC</h3><div class="role">Sequence phụ trách: 04</div></div></div>
+          <ul>
+            <li>Đối chiếu bằng chứng với cờ đã xác nhận; ghi nguyên nhân gốc LBL, MDL, SNS hoặc PRC.</li>
+            <li>Điền <code>qc6.csv</code> theo từng camera × sequence; đưa quyết định ở đơn vị nhỏ nhất phù hợp.</li>
+            <li>Ghi điều kiện mở lại cho mọi quyết định Hold/Rework; sequence chưa kiểm xong phải chọn Hold.</li>
+            <li>Tổng hợp <code>decision.md</code> và rà lại báo cáo nhóm trước checkpoint submit.</li>
+          </ul>
+          <span class="tag">Đầu ra: qc6.csv</span><span class="tag">decision.md</span>
+        </article>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3>Việc cả nhóm cùng làm</h3>
+        <p>Cùng xác nhận cờ trên CVAT, thống nhất ngưỡng, phân biệt calibration với lệch đồng bộ bằng xe đỗ/xe chạy, thống nhất quyết định cuối và luyện phần trình bày. Mỗi thành viên tự viết báo cáo <code>report/team/&lt;MSSV&gt;_&lt;HoTen&gt;.md</code> và trả lời đủ ba câu Exit ticket.</p>
+      </div>
+    </section>
+
+    <section id="lich">
+      <h2>Lịch thực hiện 180 phút</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Thời gian</th><th>Công việc</th><th>Kết quả / checkpoint</th></tr></thead>
+          <tbody>
+            <tr><td>Trước buổi</td><td>Fork public, mời cộng tác viên; cài dependencies; nâng CVAT lên ≥2.84.0; dữ liệu ở <code>data/</code>.</td><td>Setup sẵn sàng; không commit dữ liệu, ảnh, zip hoặc thông tin xác thực.</td></tr>
+            <tr><td>0–15′ · T1</td><td>Điền <code>TEAM.md</code>, tạo task CVAT seq01, xem ba nhân chứng tại frame 0.</td><td><code>python -m labkit --checkpoint team</code></td></tr>
+            <tr><td>15–40′ · T2</td><td>Đọc bốn track-health, nhóm thống nhất ngưỡng và ghi lý do.</td><td><code>ket-qua/thresholds.yaml</code>; checkpoint <code>thresholds</code>.</td></tr>
+            <tr><td>40–80′ · T3</td><td>Chạy sáu luật; chọn cờ để xem; ghi audit; đối chiếu precision và dấu hiệu calib/sync.</td><td>Flags 01–04, audit log, check report; checkpoint <code>flags</code>.</td></tr>
+            <tr><td>Phút 80</td><td>Commit T1–T3, tạo và push tag khóa.</td><td><code>git tag lock-d27</code>, push nhánh và tag.</td></tr>
+            <tr><td>80–95′ · T4</td><td>Nhận hold-out từ coach, chạy seq05 đúng một lần bằng ngưỡng đã khóa.</td><td><code>flags_holdout.csv</code>; checkpoint <code>holdout</code>.</td></tr>
+            <tr><td>95–135′ · T5</td><td>QC 6, quyết định, báo cáo nhóm/cá nhân, hoàn thiện nội dung slide.</td><td>Checkpoint <code>submit</code> phải không lỗi.</td></tr>
+            <tr><td>135–180′ · T6</td><td>Trình bày 5 slide, chất vấn, mỗi người nộp URL repo public lên LMS.</td><td>PDF 5 slide và bài nộp cá nhân trên LMS.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="du-lieu">
+      <h2>Chuẩn bị dữ liệu và lệnh cần dùng</h2>
+      <p>Chạy lệnh từ thư mục gốc repo. Trên Windows PowerShell, tiền tố <code>python -X utf8</code> giúp tránh lỗi console khi in tiếng Việt.</p>
+      <pre><code>python -X utf8 check_setup.py --data data --cvat-url http://localhost:8080
+
+foreach ($s in '01','02','03','04') {
+  python -X utf8 -m labkit --health "sequence_$s"
+}</code></pre>
+      <p>Sau khi P1 và cả nhóm duyệt <code>ket-qua/thresholds.yaml</code>, P2 chạy checker:</p>
+      <pre><code>foreach ($s in '01','02','03','04') {
+  python -X utf8 scripts/fusion_checks_l2.py --seq "data/sequence_$s" `
+    --thresholds ket-qua/thresholds.yaml --out "ket-qua/flags_$s.csv"
+}</code></pre>
+      <p>Ở phút 80, sau khi tag được đẩy lên remote và coach phát dữ liệu hold-out:</p>
+      <pre><code>python -X utf8 scripts/fusion_checks_l2.py --seq data/sequence_05 `
+  --thresholds ket-qua/thresholds.yaml --out ket-qua/flags_holdout.csv
+python -X utf8 -m labkit --checkpoint holdout</code></pre>
+      <p class="small">Lệnh tạo task CVAT, chạy cho sequence phụ trách và ghi zip ngoài repo, ví dụ <code>../d27-cvat/seq01.zip</code>. Nhập mật khẩu khi script yêu cầu; không lưu vào file.</p>
+      <pre><code>python scripts/build_cvat_task.py --seq data/sequence_01 --out ../d27-cvat/seq01.zip
+python scripts/push_cvat_labels.py create --seq data/sequence_01 --zip ../d27-cvat/seq01.zip `
+  --group &lt;NHOM&gt; --host http://localhost:8080 --user &lt;tai-khoan&gt;</code></pre>
+    </section>
+
+    <section id="ban-giao">
+      <h2>Kết quả cần đạt trước khi nộp</h2>
+      <div class="grid">
+        <div class="panel">
+          <h3>Hồ sơ kỹ thuật</h3>
+          <ul class="checklist">
+            <li><code>TEAM.md</code> đủ họ tên, MSSV, bí danh, vai trò và ghi nhận T1.</li>
+            <li><code>ket-qua/track_health_01..04.csv</code> và <code>thresholds.yaml</code> có lý do cho từng ngưỡng.</li>
+            <li><code>flags_01..04.csv</code> có đánh dấu đã xem/đúng-sai; audit log ≤30 lượt.</li>
+            <li><code>check_report.md</code> ghi precision dạng đúng/đã xem, gồm cả sequence không có cờ.</li>
+            <li><code>flags_holdout.csv</code> được chạy một lần sau tag <code>lock-d27</code>.</li>
+            <li><code>qc6.csv</code> và <code>decision.md</code> nhất quán với bằng chứng, có điều kiện cho Hold/Rework.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Báo cáo và nộp</h3>
+          <ul class="checklist">
+            <li><code>ket-qua/present.pdf</code> có 5 slide, kết luận nào cũng kèm số liệu.</li>
+            <li><code>report/team/group_report.md</code> tóm tắt ngưỡng, hold-out, quyết định.</li>
+            <li>Có một báo cáo cá nhân theo mẫu cho từng thành viên; đủ 3 câu Exit ticket.</li>
+            <li><code>python -X utf8 -m labkit --checkpoint submit</code> chạy không lỗi.</li>
+            <li>Repo public, không chứa dữ liệu/ảnh/zip/mật khẩu; từng người tự nộp URL lên LMS.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout warning" style="margin-top:16px">
+        <strong>Hai giới hạn cần nhớ</strong>
+        Không dùng hold-out sequence 05 để điều chỉnh ngưỡng. Mỗi lần mở một tổ hợp sequence/frame/camera mới phải được ghi vào audit log và tính vào ngân sách; xem lại ảnh đã mở không tốn lượt mới.
+      </div>
+    </section>
+
+    <footer>
+      Kế hoạch được tạo từ hướng dẫn trong repo Lab Day 27. Các ngưỡng cuối, nguyên nhân gốc và quyết định Release/Hold/Rework do nhóm thống nhất sau khi xem bằng chứng trên CVAT.
+    </footer>
+  </main>
+</body>
+</html>
