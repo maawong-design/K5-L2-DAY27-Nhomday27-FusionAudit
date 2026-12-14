@@ -1,21 +1,26 @@
 # Kiểm tra cờ Camera–LiDAR · Sequence 01–04
 
-**8 cờ, 0 cờ đã xác nhận, 3 lượt đối chứng.** Cả ba lượt trong [nhật ký](audit_log.csv) thuộc sequence 02, nơi bộ kiểm tra không phát cờ. Chưa thể ước lượng precision hoặc kết luận sequence nào đủ điều kiện Release.
+**P1 ghi nhận 2/2 cờ đúng trên sequence 01.** Đây là precision tạm tính trên hai cờ đã có kết luận trong [nhật ký](audit_log.csv). Sáu cờ còn lại chưa có kết luận trực quan. Nhóm đã dùng 6/30 lượt, gồm 3 lượt P1 và 3 lượt đối chứng P2. Các cột `checked` và `correct` trong [flags_01.csv](flags_01.csv) vẫn chờ P2 cập nhật.
 
 ## Kết quả theo luật
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Vị trí và số đo |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | 01 | 1 | 0 | — | — | — | cam03, frame 8–19, 1,10° so với ngưỡng 0,5° |
-| size_drift | 01 | 1 | 0 | — | — | — | Track 3, frame 10–19, chiều dài thay đổi 25% so với ba frame đầu |
+| calib_step | 01 | 1 | 1 | 1 | 0 | 1/1 | cam03, frame 8–19, 1,10° so với ngưỡng 0,5° |
+| size_drift | 01 | 1 | 1 | 1 | 0 | 1/1 | Track 3, frame 10–19, chiều dài thay đổi 25% so với ba frame đầu |
 | moving_only | 03 | 1 | 0 | — | — | — | cam05, frame 0–9, chênh lệch 9,7 px so với ngưỡng 6 px |
 | yaw_flip | 03 | 1 | 0 | — | — | — | Track 2, frame 6–9, bước nhảy yaw lớn nhất 180° so với ngưỡng 120° |
 | implied_speed | 03 | 2 | 0 | — | — | — | Track 4 và 6, frame 11→12, mỗi track 84 m/s so với ngưỡng 50 m/s |
 | size_plausible | 04 | 1 | 0 | — | — | — | Track 5, frame 0–19, dài 9,50 m so với giới hạn 6 m |
 | no_support | 04 | 1 | 0 | — | — | — | Track 90, frame 4–11, dưới 10 điểm LiDAR trong 8 frame |
-| **Tổng** | **01–04** | **8** | **0** | **—** | **—** | **—** | **2 + 0 + 4 + 2 cờ** |
+| **Tổng** | **01–04** | **8** | **2** | **2** | **0** | **2/2** | **2 + 0 + 4 + 2 cờ** |
 
-Dấu «—» chỉ số chưa xác định khi chưa xem cờ nào. Với mỗi luật, ghi số cờ đúng trên số cờ đã xem sau khi P2 đối chiếu hai cột `checked` và `correct` với nhật ký. Sáu hàm kiểm sinh bảy tên cờ vì `size_drift` còn phát hiện `yaw_flip`. Mỗi loại có dưới ba cờ nên cần kiểm đủ cả tám.
+Dấu «—» chỉ số chưa xác định khi chưa xem cờ nào. Số cờ đã xem và đúng trong bảng lấy theo kết luận từng reviewer. Lượt làm mốc và lượt đối chứng trên sequence không có cờ chỉ tính vào quỹ ảnh. Sáu hàm kiểm sinh bảy tên cờ vì `size_drift` còn phát hiện `yaw_flip`. Mỗi loại có dưới ba cờ nên cần kiểm đủ cả tám.
+
+## Sequence 01 · Đối chiếu ba lượt của P1
+
+- **Hiệu chuẩn, dòng 5–6.** Frame 7 là mốc. Sang frame 8 trên cam03, độ lệch của track 6 đỗ tăng từ 1,73 lên 19,21 px, track 7 chạy từ 3,03 lên 23,64 px. P1 xác nhận một cờ `calib_step` cho cả đoạn 8–19.
+- **Kích thước, dòng 7.** P1 xác nhận `size_drift` ở track 3. Chiều dài cuboid tăng từ 4,35 m lên 5,44 m tại frame 10 và giữ đến frame 19. Trên cam03 ở frame 10, hộp chiếu trải từ x ≈ 1862 đến 2260 px trong ảnh rộng 1920 px. Chỉ thấy một phần xe ở mép phải, nên căn cứ định lượng cho mức tăng 25% là kích thước 3D.
 
 ## Sequence 02 · Ba lượt đối chứng của P2
 
@@ -72,17 +77,29 @@ Luật `moving_only` lấy trung vị xe chạy trừ trung vị xe đỗ **tron
 | 04 | cam03 | 0–19 | 1,79 | 2,97 | 1,09 |
 | 04 | cam05 | 0–19 | 3,10 | 2,46 | -0,95 |
 
+### Sequence 03 · Thử dịch thời gian trên dữ liệu Job 1
+
+P3 đối chiếu 200 cuboid, 60 bộ thông số camera và 20 tệp LiDAR của CVAT với gói practice. Tại mỗi frame t từ 2 đến 9, chọn phát hiện 2D gần tâm chiếu nhất của từng xe chạy. Giữ nguyên phát hiện đó và thử chiếu cùng track ở các frame từ t−2 đến t+3. Chỉ giữ mẫu có hộp nằm trọn trong khung ở cả sáu thời điểm.
+
+| Camera | Số mẫu | Trung vị tại t (px) | Trung vị tại t+2 (px) | Mẫu giảm sai lệch |
+| --- | ---: | ---: | ---: | ---: |
+| cam01 | 27 | 1,58 | 10,16 | 0/27 |
+| cam03 | 27 | 2,10 | 11,94 | 0/27 |
+| cam05 | 23 | 10,02 | 1,58 | 23/23 |
+
+Trên cam05, sai lệch nhỏ nhất trong sáu phương án khi ghép phát hiện tại t với cuboid muộn hơn 2 frame, tương đương 0,2 giây. Kết quả củng cố giả thuyết lệch thời gian riêng trên cam05. Phép thử chỉ xét xe chạy, khác với luật so hai nhóm xe. Chưa xác định được nguyên nhân ở khâu thu hay ghép dữ liệu. Không tính phép thử này vào lượt xem hoặc precision.
+
 ### Kiểm tra nhãn và số điểm LiDAR
 
 - **Sequence 03, track 2** giữ yaw −180° ở frame 5, chuyển sang 0° trong frame 6–9 rồi về −180° tại frame 10. Tốc độ trung vị 0,48 m/s. Bốn frame này có 363–388 điểm LiDAR trong hộp sau khi loại mặt đường. Cần đối chiếu đầu xe trên cam01 vì đổi yaw 180° có thể giữ nguyên đường bao.
-- **Sequence 03, track 4 và 6** cùng nhảy khoảng 8,45 m trong 0,1 s ở frame 11→12. Khi ghép chéo, khoảng cách 4→6 chỉ 0,099 m và 6→4 chỉ 0,061 m. Tại frame 12, hai hộp vẫn có 375 và 365 điểm LiDAR. Hai cờ tốc độ có thể cùng bắt nguồn từ một lần đổi ID (LBL). Giữ hai dòng cờ riêng để tính precision.
+- **Sequence 03, track 4 và 6** cùng nhảy khoảng 8,45 m trong 0,1 s ở frame 11→12. Khi ghép chéo, khoảng cách 4→6 chỉ 0,099 m và 6→4 chỉ 0,061 m. Trên cam01, tâm chiếu của track 4 chuyển từ x = 718 sang 787 px và track 6 từ 787 về 722 px. Chiều dài hai hộp 4,42 m và 4,48 m cũng đổi cho nhau. Tại frame 12, hai hộp vẫn có 375 và 365 điểm LiDAR. Hai cờ tốc độ có thể cùng bắt nguồn từ một lần đổi ID (LBL). Giữ hai dòng cờ riêng để tính precision.
 - **Sequence 04, track 90** có 0 điểm trong hộp sau khi lọc mặt đường ở cả 8 frame từ 4 đến 11. Cần kiểm tra ảnh để phân biệt hộp ma với vùng cảm biến bị che.
 
 P3 đã chạy lại bộ kiểm trên gói practice cho 01–04. Bốn bảng sức khỏe và bốn tệp cờ khớp bản nhóm trước khi đánh dấu xác nhận. Cả ba số đo P2 đều khớp sau khi làm tròn một chữ số thập phân. Các phép tính trên dùng JSON, PCD và số đo của checker, không phát sinh lượt xem ảnh.
 
 ## Quỹ xem và điều kiện khóa
 
-Đã ghi 3/30 lượt, còn 27 theo nhật ký. Sequence 01, 02, 03, 04 lần lượt dùng 0, 3, 0, 0 lượt. Mỗi track 8, 1, 7 của sequence 02 dùng một lượt. Giới hạn là 10 lượt/sequence và 3 lượt/track. Chỉ tính một lần cho cùng sequence, frame và camera.
+Đã ghi 6/30 lượt, còn 24 theo nhật ký. Sequence 01, 02, 03, 04 lần lượt dùng 3, 3, 0, 0 lượt. Track 6 của sequence 01 đã dùng 2/3 lượt. Các track khác trong nhật ký dùng một lượt mỗi track. Giới hạn là 10 lượt/sequence và 3 lượt/track. Chỉ tính một lần cho cùng sequence, frame và camera.
 
 Trước khi khóa, P3 đối chiếu từng lượt với reviewer, track, lý do và phát hiện. P2 cập nhật kết quả từng cờ để P3 tính lại precision. Chỉ gắn `lock-d27` sau khi đủ bằng chứng và qua checkpoint `flags`. Giữ phần quỹ còn lại cho sequence 05.
 
