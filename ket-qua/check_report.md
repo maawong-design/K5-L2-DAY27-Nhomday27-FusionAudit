@@ -29,9 +29,22 @@ Dấu «—» chỉ số chưa xác định khi chưa xem cờ nào. Với mỗi
 
 ## Phân biệt hiệu chuẩn và đồng bộ
 
-**Sequence 01, cam03** có bước nhảy ở cả hai nhóm xe. Từ frame 7 sang 8, độ lệch trung vị xe đỗ tăng từ 1,46 lên 19,09 px và xe chạy từ 3,49 lên 22,17 px. Cả hai cùng tăng khoảng 18 px, phù hợp với lỗi hiệu chuẩn (SNS). Cần kiểm hướng lệch trên ảnh vì khoảng cách do checker trả về không có dấu.
+**P2 đo trên toàn đoạn, P3 tính lại và khớp cả 8 giá trị.** Hai cột xe đỗ và xe chạy là trung vị của tất cả độ lệch trong từng nhóm, gộp các track và frame trong đoạn. Độ lệch là khoảng cách từ tâm hộp chiếu tới tâm phát hiện 2D gần nhất. Theo `thresholds.yaml`, track có tốc độ trung vị trên 1 m/s thuộc nhóm xe chạy.
 
-**Sequence 03, cam05** có chênh lệch chủ yếu ở xe chạy. Trong frame 0–9, cả 10 frame đều vượt ngưỡng chênh lệch 6 px. Tại frame 5, track 6 đỗ lệch 2,39 px, track 7 chạy lệch 10,64 px trên cùng ảnh. Từ frame 9 sang 10, chênh lệch hai nhóm giảm từ 7,67 xuống 4,09 px. Nghi lệch đồng bộ. Muốn phân biệt SNS và PRC cần đối chiếu thời điểm thu với cách ghép frame.
+| Sequence | Camera | Frame | Xe đỗ (px) | Xe chạy (px) | Nhận định từ số đo |
+| --- | --- | --- | ---: | ---: | --- |
+| 01 | cam03 | 0–7 | 1,4 | 2,9 | Mốc trước khi xuất hiện cờ |
+| 01 | cam03 | **8–19** | **18,7** | **20,5** | Hai nhóm cùng tăng mạnh, nghi lệch hiệu chuẩn |
+| 03 | cam05 | **0–9** | **1,9** | **12,5** | Xe đỗ lệch ít, xe chạy lệch nhiều, nghi lệch đồng bộ thời gian |
+| 03 | cam05 | 10–19 | 2,1 | 5,0 | Xe chạy vẫn lệch hơn, nhưng chênh lệch đã giảm |
+
+**Hiệu chuẩn · 01/cam03.** Từ frame 7 sang 8, độ lệch trung vị xe đỗ tăng từ 1,46 lên 19,09 px và xe chạy từ 3,49 lên 22,17 px. Cả hai cùng tăng khoảng 18 px, phù hợp với lỗi hiệu chuẩn (SNS). Cần kiểm tra hướng lệch trên ảnh vì khoảng cách do checker trả về không có dấu.
+
+**Đồng bộ · 03/cam05.** Chênh lệch giữa hai nhóm vượt 6 px ở 10/10 frame đầu và 0/10 frame sau. Từ frame 9 sang 10, chênh lệch giảm từ 7,67 xuống 4,09 px. Dấu hiệu này phù hợp với lệch đồng bộ. Cần đối chiếu thời điểm thu và cách ghép frame để phân biệt SNS với PRC.
+
+### Đối chiếu với cách tính của checker
+
+Luật `moving_only` lấy trung vị xe chạy trừ trung vị xe đỗ **trong từng frame**, rồi lấy trung vị của các hiệu trên đoạn bị cờ. Vì vậy, cờ 03/cam05 ghi **9,67 px** (làm tròn thành 9,7 px), còn phép trừ hai trung vị gộp của P2 cho 12,5 − 1,9 = 10,6 px. Hai bảng dưới đây dùng trung vị theo thời gian cho từng cột, kể cả cột chênh lệch.
 
 | Sequence | Camera | Frame | Xe đỗ (px) | Xe chạy (px) | Chạy − đỗ (px) |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -40,7 +53,7 @@ Dấu «—» chỉ số chưa xác định khi chưa xem cờ nào. Với mỗi
 | 03 | cam05 | 0–9 | 2,06 | 12,62 | 9,67 |
 | 03 | cam05 | 10–19 | 2,29 | 4,68 | 2,42 |
 
-Trong mỗi frame, tính trung vị độ lệch của từng nhóm rồi lấy hiệu. Ba cột số là trung vị theo thời gian của ba đại lượng này, nên cột cuối có thể khác hiệu của hai cột trước. Độ lệch đo từ tâm hộp chiếu tới tâm phát hiện 2D gần nhất. Xe chạy có tốc độ trung vị trên 1 m/s.
+**Ảnh P2 đề xuất kiểm trên CVAT.** Ưu tiên 1–2 lượt mỗi camera. Tại 01/cam03 frame 10, so track 6 đỗ (18,35 px) với track 7 chạy (20,53 px). Tại 03/cam05 frame 3, so track 6 đỗ (1,48 px) với track 7 chạy (14,71 px). Các giá trị này do script tính. Hai ảnh đề xuất chưa được ghi vào nhật ký hoặc tính vào quỹ xem.
 
 ### Đối chiếu 12 cặp camera và sequence
 
