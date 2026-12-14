@@ -1,6 +1,6 @@
 # Kiểm tra cờ Camera–LiDAR · Sequence 01–04
 
-**P1 ghi nhận 2/2 cờ đúng trên sequence 01.** Đây là precision tạm tính trên hai cờ đã có kết luận trong [nhật ký](audit_log.csv). Sáu cờ còn lại chưa có kết luận trực quan. Nhóm đã dùng 6/30 lượt, gồm 3 lượt P1 và 3 lượt đối chứng P2. Các cột `checked` và `correct` trong [flags_01.csv](flags_01.csv) vẫn chờ P2 cập nhật.
+**P1 ghi nhận 2/2 cờ đúng trên sequence 01.** Đây là precision tạm tính trên hai cờ đã có kết luận trong [nhật ký](audit_log.csv). Sáu cờ còn lại chưa có kết luận trực quan. Nhóm đã dùng 6/30 lượt, gồm 3 lượt P1 và 3 lượt đối chứng P2. P2 đã đánh dấu cả hai cờ trong [flags_01.csv](flags_01.csv) là `yes` ở cả hai cột `checked` và `correct`. P3 đối chiếu với dòng 5–7 của nhật ký và xác nhận kết quả khớp.
 
 ## Kết quả theo luật
 
@@ -58,7 +58,7 @@ Luật `moving_only` lấy trung vị xe chạy trừ trung vị xe đỗ **tron
 | 03 | cam05 | 0–9 | 2,06 | 12,62 | 9,67 |
 | 03 | cam05 | 10–19 | 2,29 | 4,68 | 2,42 |
 
-**Ảnh P2 đề xuất kiểm trên CVAT.** Ưu tiên 1–2 lượt mỗi camera. Tại 01/cam03 frame 10, so track 6 đỗ (18,35 px) với track 7 chạy (20,53 px). Tại 03/cam05 frame 3, so track 6 đỗ (1,48 px) với track 7 chạy (14,71 px). Các giá trị này do script tính. Hai ảnh đề xuất chưa được ghi vào nhật ký hoặc tính vào quỹ xem.
+**Ảnh P2 đề xuất kiểm trên CVAT.** Ưu tiên 1–2 lượt mỗi camera. Tại 01/cam03 frame 10, so track 6 đỗ (18,35 px) với track 7 chạy (20,53 px). Tại 03/cam05 frame 3, so track 6 đỗ (1,48 px) với track 7 chạy (14,71 px). Các giá trị này do script tính. Ảnh 01/cam03 frame 10 đã tính một lượt ở dòng 7 cho track 3. So sánh thêm track 6 và 7 trên cùng ảnh không tốn lượt mới. Ảnh 03/cam05 frame 3 chưa mở. Ưu tiên frame 6 để kiểm cả đồng bộ trên cam05 và hướng xe trên cam01, tính riêng từng camera.
 
 ### Đối chiếu 12 cặp camera và sequence
 
