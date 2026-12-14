@@ -1,4 +1,7 @@
 seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,"Chỉ track 3 (f10-19): đưa chiều dài về 4,35 m như f0-9; chạy lại checker không còn cờ size_drift"
+sequence_01,cam03,8,khong,2,0,SNS,Rework,"Từ f8 đến f19: hiệu chuẩn lại ngoại tham số cam03; trung vị độ lệch theo frame phải dưới 0,5° (khoảng 9 px) và không còn cờ calib_step. Thêm track 3 (f10-19): đưa chiều dài về 4,35 m như f0-9; chạy lại checker không còn cờ size_drift"
+sequence_01,cam05,,khong,1,0,LBL,Rework,"Chỉ track 3 (f10-19): đưa chiều dài về 4,35 m như f0-9; chạy lại checker không còn cờ size_drift"
 sequence_02,cam01,,khong,0,0,,Release,
 sequence_02,cam03,,khong,0,0,,Release,
 sequence_02,cam05,,khong,0,0,,Release,
