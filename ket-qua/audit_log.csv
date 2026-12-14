@@ -2,3 +2,6 @@ seq,frame,track_id,cam,reviewer,reason,finding
 sequence_02,10,8,cam03,P2,"xe chạy lệch 18,7 px lớn nhất seq02",lệch ít khớp thân xe; số đo cao do xe cách 4 m bị cắt mép dưới ảnh
 sequence_02,11,1,cam05,P2,"xe đỗ lệch cao nhất 7,6 px làm mốc calib",lệch ít khớp; không có lỗi calib cam05
 sequence_02,1,7,cam03,P2,"xe chạy lệch 8,1 px đầu chuỗi dò lệch đồng bộ","xe ở mép phải và chồng track 9 nên nhìn lệch; track 8 (chạy) và 4, 6 (đỗ) cùng ảnh đều khớp → không lệch đồng bộ"
+sequence_01,7,6,cam03,P1,"Mốc trước cờ calib_step cam03, đối chiếu xe đỗ và xe chạy","Track 6 (đỗ) lệch 1,73 px; track 7 (chạy) lệch 3,03 px. Cả hai là mức nền thấp trước frame 8."
+sequence_01,8,6,cam03,P1,"Kiểm cờ calib_step cam03, frame bắt đầu 8–19; so với frame 7","ĐÚNG: track 6 (đỗ) tăng 1,73→19,21 px và track 7 (chạy) 3,03→23,64 px; cả hai cùng dời mạnh, không chỉ xe chạy. Phù hợp lỗi hiệu chuẩn."
+sequence_01,10,3,cam03,P1,"Kiểm cờ size_drift track 3, frame 10–19","ĐÚNG: track gần như đứng yên nhưng chiều dài cuboid tăng 4,35→5,44 m tại frame 10 (+25%) và giữ đến frame 19; xác nhận size_drift."
