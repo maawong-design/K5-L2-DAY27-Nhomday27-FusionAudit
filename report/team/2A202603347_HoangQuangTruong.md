@@ -8,20 +8,20 @@
 
 ## 2. Đóng góp và nhận định
 
-Tôi đối chiếu 7 lượt xem với 8 cờ. P1 dùng 1 ảnh làm mốc và 2 ảnh kiểm cờ. P2 dùng 3 ảnh đối chứng trên sequence 02. P4 kiểm 2 cờ trên cùng ảnh cam05 tại frame 7 của sequence 04. Tôi gộp hai nhận xét của P4 thành một lượt ở dòng 8, giữ kết luận cho cả track 5 và 90. P2 đã đánh dấu đúng cả 4 cờ của sequence 01 và 04, khớp nhật ký. Precision tạm tính là 4/4. Bốn cờ sequence 03 còn chờ xác nhận trực quan.
+Tôi đối chiếu 11 lượt xem với 8 cờ. P1 dùng 1 ảnh làm mốc và 2 ảnh kiểm cờ. P2 dùng 3 ảnh đối chứng trên sequence 02. P4 kiểm 2 cờ trên cùng ảnh cam05 tại frame 7 của sequence 04. Tôi gộp hai nhận xét của P4 thành một lượt ở dòng 8, giữ kết luận cho cả track 5 và 90. Tôi dùng 4 lượt trên sequence 03. Theo nhật ký, cả 8 cờ đều đúng. Hai cờ tốc độ của track 4 và 6 cùng xuất phát từ một lần đổi ID.
 
 **Ngưỡng đề xuất giữ lại.** Trong 40 track đủ 20 frame, 24 track chậm có tốc độ trung vị cao nhất 0,75 m/s và 16 track nhanh có tốc độ thấp nhất 6,77 m/s. Mốc 1 m/s do P1 đề xuất nằm giữa hai nhóm. Với sequence 03, mốc này xếp track 1–6 vào nhóm đỗ và 7–10 vào nhóm chạy. Track 90 của sequence 04 chỉ có 8 frame nên không nằm trong mẫu 40 track.
 
 **Điều chỉnh nhận định.** Nếu chỉ xếp theo độ lệch, track 8 ở frame 10 của sequence 02 đáng nghi nhất với 18,7 px. Theo P2, xe ở cách khoảng 4 m, bị cắt mép dưới nhưng khung vẫn bám thân xe. Vì vậy tôi chuyển trọng tâm từ độ lệch lớn nhất của một xe sang so sánh xe chạy với xe đỗ trong cùng ảnh qua nhiều frame.
 
-**Kiểm tra bốn cờ trên dữ liệu CVAT Job 1.** Tôi đối chiếu 200 cuboid, 60 bộ thông số camera và 20 tệp LiDAR của sequence 03. Bảng dưới ghi kết quả kiểm tra bằng số liệu. Chưa có lượt xem ảnh P3 trong nhật ký.
+**Kiểm tra bốn cờ trên dữ liệu CVAT Job 1.** Tôi đối chiếu 200 cuboid, 60 bộ thông số camera và 20 tệp LiDAR của sequence 03. Tôi kiểm tra trực quan bốn ảnh trên CVAT và ghi kết quả ở dòng 9–12 của nhật ký.
 
-| Cờ | Kết quả đo | Nhận định cần đối chiếu trên ảnh |
+| Cờ | Kết quả đo | Kết luận trên CVAT |
 | --- | --- | --- |
-| cam05, frame 0–9 | Chênh lệch giữa hai nhóm xe là 9,67 px. Khi so phát hiện 2D tại t với cuboid tại t+2, trung vị sai lệch xe chạy giảm từ 10,02 còn 1,58 px trên 23 mẫu. | Cả 23 mẫu đều cải thiện trên cam05. Không mẫu nào cải thiện trên cam01 và cam03. Nghi lệch đồng bộ khoảng 0,2 giây. |
-| Track 2, frame 6–9 | Yaw đổi từ −180° sang 0° tại frame 6 rồi về −180° tại frame 10. Hộp chứa 363–388 điểm LiDAR trong đoạn bị báo. | Nghi lật hướng nhãn. Cần so đầu xe với hướng cuboid vì đường bao có thể giữ nguyên. |
-| Track 4, frame 11→12 | Tốc độ 84,46 m/s. Tâm chiếu trên cam01 dịch từ x = 718 đến 787 px. Tâm 3D cũ chỉ cách tâm mới của track 6 khoảng 0,099 m trên mặt phẳng ngang. | Kiểm tra xe phía trái có chuyển từ ID 4 sang 6 hay không. |
-| Track 6, frame 11→12 | Tốc độ 84,44 m/s. Tâm chiếu dịch ngược từ x = 787 về 722 px. Ghép sang track 4 chỉ lệch 0,061 m. | Hai hộp đổi cả vị trí lẫn chiều dài cho nhau. Nghi cùng một lỗi đổi ID, cần kết luận riêng cho từng cờ. |
+| cam05, frame 0–9 | Chênh lệch giữa hai nhóm xe là 9,67 px. Khi so phát hiện 2D tại t với cuboid tại t+2, trung vị sai lệch xe chạy giảm từ 10,02 còn 1,58 px trên 23 mẫu. | Đúng. Tại frame 6, xe chạy 8 lệch nhiều hơn xe đỗ 6 (24,48 so với 3,41 px). Dữ liệu phù hợp với lệch đồng bộ khoảng 0,2 giây. |
+| Track 2, frame 6–9 | Yaw đổi từ −180° sang 0° tại frame 6 rồi về −180° tại frame 10. Hộp chứa 363–388 điểm LiDAR trong đoạn bị báo. | Đúng. Trên cam01 frame 6, hướng hộp ngược với đầu xe. |
+| Track 4, frame 11→12 | Tốc độ 84,46 m/s. Tâm chiếu trên cam01 dịch từ x = 718 đến 787 px. Tâm 3D cũ chỉ cách tâm mới của track 6 khoảng 0,099 m trên mặt phẳng ngang. | Đúng. Trên cam01, xe mang ID 4 ở frame 11 chuyển sang ID 6 ở frame 12. |
+| Track 6, frame 11→12 | Tốc độ 84,44 m/s. Tâm chiếu dịch ngược từ x = 787 về 722 px. Ghép sang track 4 chỉ lệch 0,061 m. | Đúng. Xe còn lại chuyển từ ID 6 sang ID 4 trong cùng hai ảnh. |
 
 **Dấu hiệu phân biệt đáng tin nhất.** So sánh hai nhóm xe trên cùng camera qua mốc chuyển tiếp. Ở 01/cam03, cả hai nhóm cùng tăng khoảng 18 px từ frame 7 sang 8. Ở 03/cam05, trung vị theo frame của xe đỗ chỉ thay đổi từ 2,06 lên 2,29 px giữa hai nửa chuỗi, trong khi xe chạy giảm từ 12,62 xuống 4,68 px. Trường hợp đầu nghi hiệu chuẩn, trường hợp sau nghi đồng bộ.
 
