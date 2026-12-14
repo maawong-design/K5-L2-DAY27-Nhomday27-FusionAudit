@@ -1,6 +1,6 @@
 # Kiểm tra cờ Camera–LiDAR · Sequence 01–04
 
-**P1 ghi nhận 2/2 cờ đúng trên sequence 01.** Đây là precision tạm tính trên hai cờ đã có kết luận trong [nhật ký](audit_log.csv). Sáu cờ còn lại chưa có kết luận trực quan. Nhóm đã dùng 6/30 lượt, gồm 3 lượt P1 và 3 lượt đối chứng P2. P2 đã đánh dấu cả hai cờ trong [flags_01.csv](flags_01.csv) là `yes` ở cả hai cột `checked` và `correct`. P3 đối chiếu với dòng 5–7 của nhật ký và xác nhận kết quả khớp.
+**Đã kiểm 4/8 cờ, cả 4 đều đúng theo người xem.** Precision tạm tính là 4/4 trên sequence 01 và 04. Bốn cờ sequence 03 chưa có kết luận trực quan nên chưa tính vào mẫu số. P3 đã đối chiếu [nhật ký](audit_log.csv) với các cột `checked` và `correct` do P2 cập nhật trong [flags_01.csv](flags_01.csv) và [flags_04.csv](flags_04.csv).
 
 ## Kết quả theo luật
 
@@ -11,9 +11,9 @@
 | moving_only | 03 | 1 | 0 | — | — | — | cam05, frame 0–9, chênh lệch 9,7 px so với ngưỡng 6 px |
 | yaw_flip | 03 | 1 | 0 | — | — | — | Track 2, frame 6–9, bước nhảy yaw lớn nhất 180° so với ngưỡng 120° |
 | implied_speed | 03 | 2 | 0 | — | — | — | Track 4 và 6, frame 11→12, mỗi track 84 m/s so với ngưỡng 50 m/s |
-| size_plausible | 04 | 1 | 0 | — | — | — | Track 5, frame 0–19, dài 9,50 m so với giới hạn 6 m |
-| no_support | 04 | 1 | 0 | — | — | — | Track 90, frame 4–11, dưới 10 điểm LiDAR trong 8 frame |
-| **Tổng** | **01–04** | **8** | **2** | **2** | **0** | **2/2** | **2 + 0 + 4 + 2 cờ** |
+| size_plausible | 04 | 1 | 1 | 1 | 0 | 1/1 | Track 5, frame 0–19, dài 9,50 m so với giới hạn 6 m |
+| no_support | 04 | 1 | 1 | 1 | 0 | 1/1 | Track 90, frame 4–11, dưới 10 điểm LiDAR trong 8 frame |
+| **Tổng** | **01–04** | **8** | **4** | **4** | **0** | **4/4** | **2 + 0 + 4 + 2 cờ** |
 
 Dấu «—» chỉ số chưa xác định khi chưa xem cờ nào. Số cờ đã xem và đúng trong bảng lấy theo kết luận từng reviewer. Lượt làm mốc và lượt đối chứng trên sequence không có cờ chỉ tính vào quỹ ảnh. Sáu hàm kiểm sinh bảy tên cờ vì `size_drift` còn phát hiện `yaw_flip`. Mỗi loại có dưới ba cờ nên cần kiểm đủ cả tám.
 
@@ -93,13 +93,19 @@ Trên cam05, sai lệch nhỏ nhất trong sáu phương án khi ghép phát hi�
 
 - **Sequence 03, track 2** giữ yaw −180° ở frame 5, chuyển sang 0° trong frame 6–9 rồi về −180° tại frame 10. Tốc độ trung vị 0,48 m/s. Bốn frame này có 363–388 điểm LiDAR trong hộp sau khi loại mặt đường. Cần đối chiếu đầu xe trên cam01 vì đổi yaw 180° có thể giữ nguyên đường bao.
 - **Sequence 03, track 4 và 6** cùng nhảy khoảng 8,45 m trong 0,1 s ở frame 11→12. Khi ghép chéo, khoảng cách 4→6 chỉ 0,099 m và 6→4 chỉ 0,061 m. Trên cam01, tâm chiếu của track 4 chuyển từ x = 718 sang 787 px và track 6 từ 787 về 722 px. Chiều dài hai hộp 4,42 m và 4,48 m cũng đổi cho nhau. Tại frame 12, hai hộp vẫn có 375 và 365 điểm LiDAR. Hai cờ tốc độ có thể cùng bắt nguồn từ một lần đổi ID (LBL). Giữ hai dòng cờ riêng để tính precision.
-- **Sequence 04, track 90** có 0 điểm trong hộp sau khi lọc mặt đường ở cả 8 frame từ 4 đến 11. Cần kiểm tra ảnh để phân biệt hộp ma với vùng cảm biến bị che.
+
+## Sequence 04 · Hai cờ trên cùng ảnh
+
+P4 kiểm cam05 tại frame 7. [Hai nhận xét ban đầu](https://github.com/maawong-design/K5-L2-DAY27-Nhomday27-FusionAudit/blob/9164142/ket-qua/audit_log.csv#L8-L9) được gộp ở dòng 8 của nhật ký với track chính là 5. Ảnh này dùng một lượt và cung cấp hai kết luận riêng.
+
+- **Track 5, size_plausible.** P4 thấy hộp dài hơn thân xe. P3 lọc điểm sát mặt đường và đo theo trục dọc của hộp ở frame 7. 377 điểm trải dài 4,77 m trong hộp dài 9,50 m. Kết quả ủng hộ kết luận sai kích thước nhãn (LBL).
+- **Track 90, no_support.** P4 không thấy xe trong hộp. P3 tính lại và thấy 0 điểm sau khi lọc mặt đường ở cả 8 frame từ 4 đến 11. P4 xác nhận hộp ma, cần kiểm nguồn tạo nhãn để phân biệt LBL với MDL.
 
 P3 đã chạy lại bộ kiểm trên gói practice cho 01–04. Bốn bảng sức khỏe và bốn tệp cờ khớp bản nhóm trước khi đánh dấu xác nhận. Cả ba số đo P2 đều khớp sau khi làm tròn một chữ số thập phân. Các phép tính trên dùng JSON, PCD và số đo của checker, không phát sinh lượt xem ảnh.
 
 ## Quỹ xem và điều kiện khóa
 
-Đã ghi 6/30 lượt, còn 24 theo nhật ký. Sequence 01, 02, 03, 04 lần lượt dùng 3, 3, 0, 0 lượt. Track 6 của sequence 01 đã dùng 2/3 lượt. Các track khác trong nhật ký dùng một lượt mỗi track. Giới hạn là 10 lượt/sequence và 3 lượt/track. Chỉ tính một lần cho cùng sequence, frame và camera.
+Đã ghi 7/30 lượt, còn 23 theo nhật ký. Sequence 01, 02, 03, 04 lần lượt dùng 3, 3, 0, 1 lượt. Track 6 của sequence 01 đã dùng 2/3 lượt. Các track khác trong nhật ký dùng một lượt mỗi track. Giới hạn là 10 lượt/sequence và 3 lượt/track. Chỉ tính một lần cho cùng sequence, frame và camera.
 
 Trước khi khóa, P3 đối chiếu từng lượt với reviewer, track, lý do và phát hiện. P2 cập nhật kết quả từng cờ để P3 tính lại precision. Chỉ gắn `lock-d27` sau khi đủ bằng chứng và qua checkpoint `flags`. Giữ phần quỹ còn lại cho sequence 05.
 
