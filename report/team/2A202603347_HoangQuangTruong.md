@@ -8,7 +8,7 @@
 
 ## 2. Đóng góp và nhận định
 
-Tôi đối chiếu sáu lượt trong nhật ký với tám cờ của nhóm. P1 dùng một ảnh làm mốc và hai ảnh kiểm cờ, ghi nhận đúng 2/2 cờ. P2 xem ba ảnh đối chứng trên sequence 02, nơi checker không báo cờ. Vì thế mẫu số precision hiện là 2 dù quỹ đã dùng 6 lượt. Các cột xác nhận trong tệp cờ vẫn chờ P2 cập nhật.
+Tôi đối chiếu sáu lượt trong nhật ký với tám cờ của nhóm. P1 dùng một ảnh làm mốc và hai ảnh kiểm cờ, ghi nhận đúng 2/2 cờ. P2 xem ba ảnh đối chứng trên sequence 02, nơi checker không báo cờ. Vì thế mẫu số precision hiện là 2 dù quỹ đã dùng 6 lượt. Tôi đối chiếu hai cờ P2 đã đánh dấu trong [flags_01.csv](../../ket-qua/flags_01.csv) với các dòng 5–7 của nhật ký. Cả hai đều khớp kết luận của P1. Sáu cờ ở sequence 03 và 04 vẫn chờ kiểm tra trực quan.
 
 **Ngưỡng đề xuất giữ lại.** Trong 40 track đủ 20 frame, 24 track chậm có tốc độ trung vị cao nhất 0,75 m/s và 16 track nhanh có tốc độ thấp nhất 6,77 m/s. Mốc 1 m/s do P1 đề xuất nằm giữa hai nhóm. Với sequence 03, mốc này xếp track 1–6 vào nhóm đỗ và 7–10 vào nhóm chạy. Track 90 của sequence 04 chỉ có 8 frame nên không nằm trong mẫu 40 track.
 
