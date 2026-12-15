@@ -2,9 +2,9 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
+- Tên nhóm (mã nhóm): Nhomday27
+- Lớp / Level: K5, L2
+- Nhánh thực hiện: A 
 - Repo nhóm: https://github.com/maawong-design/K5-L2-DAY27-Nhomday27-FusionAudit
 
 ## Thành viên
