@@ -19,10 +19,10 @@
 ## 3. Bằng chứng
 
 - `ket-qua/track_health_01.csv` đến `ket-qua/track_health_04.csv`: đầu ra bảng sức khỏe do labkit sinh.
-- `ket-qua/thresholds.yaml`: ngưỡng đề xuất cùng lý do dựa trên phân bố/đo đạc; chưa được khóa bằng tag `lock-d27`.
-- `ket-qua/flags_01.csv` đến `ket-qua/flags_04.csv`: 8 cờ ứng viên đã sinh từ dữ liệu local; mọi cột `checked`/`correct` đang để trống chờ kiểm tra ảnh.
-- `ket-qua/audit_log.csv` và `ket-qua/check_report.md`: mẫu khởi tạo cho bước kiểm tra; chưa ghi nhận lượt mở ảnh hay precision.
-- `TEAM.md`: thông tin P1; T1 chưa xác nhận trên giao diện, dù phiên bản local đã đạt yêu cầu 2.84.0.
+- `ket-qua/thresholds.yaml`: ngưỡng đã được khóa tại tag `lock-d27` trước lần chạy holdout.
+- `ket-qua/flags_01.csv` đến `ket-qua/flags_04.csv`: nhóm đã xác nhận 8/8 cờ; tôi không trực tiếp xem các ảnh đó.
+- `ket-qua/audit_log.csv` và `ket-qua/check_report.md`: nhật ký chung có 15 lượt tổng cộng; 11 lượt sequence 01–04 cho precision 8/8 trên các cờ đã xem.
+- `TEAM.md`: thông tin P1; tôi chưa trực tiếp xác nhận ba nhân chứng trên giao diện CVAT. T1 vẫn cần mở task sequence 01 và đối chiếu frame 0.
 
 ## 4. Exit ticket (3 câu)
 

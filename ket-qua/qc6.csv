@@ -1,16 +1,16 @@
 seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
-sequence_01,cam01,,khong,1,0,LBL,Rework,"Chỉ track 3 (f10-19): đưa chiều dài về 4,35 m như f0-9; chạy lại checker không còn cờ size_drift"
-sequence_01,cam03,8,khong,2,0,SNS,Rework,"Từ f8 đến f19: hiệu chuẩn lại ngoại tham số cam03; trung vị độ lệch theo frame phải dưới 0,5° (khoảng 9 px) và không còn cờ calib_step. Thêm track 3 (f10-19): đưa chiều dài về 4,35 m như f0-9; chạy lại checker không còn cờ size_drift"
-sequence_01,cam05,,khong,1,0,LBL,Rework,"Chỉ track 3 (f10-19): đưa chiều dài về 4,35 m như f0-9; chạy lại checker không còn cờ size_drift"
+sequence_01,cam01,,khong,1,0,LBL,Rework,"Sửa track 3, frame 10–19: đưa chiều dài về 4,35 m; chạy lại checker và xác nhận hết size_drift"
+sequence_01,cam03,8,khong,2,0,SNS,Rework,"Hiệu chuẩn lại cam03 ở frame 8–19; độ lệch dưới 0,5° và hết calib_step. Đồng thời sửa track 3, frame 10–19 về 4,35 m"
+sequence_01,cam05,,khong,1,0,LBL,Rework,"Sửa track 3, frame 10–19: đưa chiều dài về 4,35 m; chạy lại checker và xác nhận hết size_drift"
 sequence_02,cam01,,khong,0,0,,Release,
 sequence_02,cam03,,khong,0,0,,Release,
 sequence_02,cam05,,khong,0,0,,Release,
-sequence_03,cam01,,khong,3,0,LBL,Rework,"Chỉ track 2 (f6-9): xoay lại hướng box 180° như f0-5; chạy lại checker không còn cờ yaw_flip. Thêm track 4 và 6 (từ f12): đổi lại ID cho nhau; chạy lại checker không còn cờ implied_speed"
-sequence_03,cam03,,khong,3,0,LBL,Rework,"Chỉ track 2 (f6-9): xoay lại hướng box 180° như f0-5; chạy lại checker không còn cờ yaw_flip. Thêm track 4 và 6 (từ f12): đổi lại ID cho nhau; chạy lại checker không còn cờ implied_speed"
-sequence_03,cam05,,co,3,0,SNS,Rework,"f0-9: kiểm thời điểm chụp và cách ghép frame cam05, sửa độ trễ khoảng 0,2 s; chênh xe chạy - xe đỗ dưới 6 px và không còn cờ moving_only. f10-19 giữ Hold: xe chạy vẫn lệch 4,68 px so với 2,29 px ở xe đỗ, kiểm lại độ trễ đoạn này. Thêm track 4 và 6 (từ f12): đổi lại ID cho nhau; chạy lại checker không còn cờ implied_speed"
-sequence_04,cam01,,khong,2,0,LBL,Rework,"Chỉ track 5 (f0-19) và track 90 (f4-11): sửa chiều dài track 5 về 3,0-6,0 m; xóa track 90; chạy lại checker không còn cờ size_plausible/no_support"
-sequence_04,cam03,,khong,1,0,LBL,Rework,"Chỉ track 5 (f0-19): sửa chiều dài về 3,0-6,0 m; chạy lại checker không còn cờ size_plausible"
-sequence_04,cam05,,khong,2,0,LBL,Rework,"Chỉ track 5 (f0-19) và track 90 (f4-11): sửa chiều dài track 5 về 3,0-6,0 m; xóa track 90; chạy lại checker không còn cờ size_plausible/no_support"
-sequence_05,cam01,12,khong,2,0,SNS,Hold,"f12-19: người thứ hai xem lại cam01 frame 11 và 12; nếu xác nhận lệch thì hiệu chuẩn lại ngoại tham số cam01 đến khi trung vị độ lệch dưới 0,5° (khoảng 9 px). Thêm track 3 và 8: đổi lại ID từ f15; chạy lại checker không còn cờ implied_speed"
-sequence_05,cam03,,khong,2,0,LBL,Rework,"Chỉ track 3 và 8 (từ f15): đổi lại ID cho nhau; chạy lại checker không còn cờ implied_speed"
-sequence_05,cam05,,khong,2,0,LBL,Rework,"Chỉ track 3 và 8 (từ f15): đổi lại ID cho nhau; chạy lại checker không còn cờ implied_speed"
+sequence_03,cam01,,khong,3,0,LBL,Rework,"Sửa yaw track 2 ở frame 6–9 và khôi phục ID của track 4/6 từ frame 12; chạy lại checker, không còn yaw_flip/implied_speed"
+sequence_03,cam03,,khong,0,0,,Release,
+sequence_03,cam05,0,co,1,0,SNS,Hold,"Đối chiếu và sửa lệch đồng bộ ở frame 0–9; kiểm riêng frame 10–19 vì xe chạy vẫn lệch 5,0 px so với xe đỗ 2,1 px; chỉ Release/Rework sau khi hết moving_only và xác minh độ trễ"
+sequence_04,cam01,,khong,2,0,LBL,Rework,"Sửa track 5 về kích thước thân xe và xóa track ma 90 ở frame 4–11; chạy lại size_plausible/no_support"
+sequence_04,cam03,,khong,1,0,LBL,Rework,"Sửa kích thước track 5 theo thân xe; chạy lại checker và xác nhận hết size_plausible"
+sequence_04,cam05,,khong,2,0,LBL,Rework,"Sửa track 5 về kích thước thân xe và xóa track ma 90 ở frame 4–11; chạy lại size_plausible/no_support"
+sequence_05,cam01,12,chua_kiem,0,0,chua_kiem,Hold,"Cờ calib_step 0,75° chưa được xác nhận: người thứ hai đối chiếu cam01 frame 11 và 12 với xe đỗ/chạy và calib_log; giữ Hold đến khi giải quyết bất đồng"
+sequence_05,cam03,,khong,0,0,,Release,
+sequence_05,cam05,,khong,2,0,LBL,Rework,"Khôi phục ID track 3 và 8 từ frame 15 sau khi xác nhận đổi ID ở frame 14→15; chạy lại checker và xác nhận hết hai cờ implied_speed"

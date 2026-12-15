@@ -61,11 +61,11 @@ Nhóm chạy bộ kiểm tra một lần sau tag `lock-d27`, với ngưỡng đ�
 | Track 8, `implied_speed` | 14→15 | 91 m/s, ngưỡng 50 m/s | **Đúng**, đổi ID với track 3 |
 
 - **Track 3 và 8.** Nếu giữ ID, hai xe nhảy 9,46 m và 9,09 m trong 0,1 s. Nếu ghép chéo, khoảng cách chỉ còn 0,04 m và 0,65 m. Hai cờ cùng đến từ một lần đổi ID.
-- **cam01.** Số đo giống một lỗi calibration: xe đỗ tăng từ 2,3 lên 13,4 px, xe chạy từ 2,1 lên 12,4 px, trong khi cam03 và cam05 không đổi. `calib_log.json` cũng đổi thông số cam01 đúng ở frame 12. Tuy nhiên, người xem ảnh lại thấy frame 12 khớp hơn frame 11. Vì hai nguồn trái nhau nên nhóm để trống `checked`/`correct` và chọn Hold.
+- **cam01.** Số đo giống một lỗi calibration: xe đỗ tăng từ 2,3 lên 13,4 px, xe chạy từ 2,1 lên 12,4 px, trong khi cam03 và cam05 không đổi. `calib_log.json` cũng đổi thông số cam01 đúng ở frame 12. Tuy nhiên, người xem ảnh lại thấy frame 12 khớp hơn frame 11. Hai lượt xem cam01 được ghi riêng trong `audit_log.csv`; cờ vẫn để trống `checked`/`correct` vì chưa xác nhận, và nhóm chọn Hold.
 
 ## 4. Quyết định bàn giao và điều kiện
 
-Bảng dưới đây ghi theo đơn vị nhỏ nhất. Quyết định cho sequence 01, 02 và 04 lấy từ [decision.md](../../ket-qua/decision.md). Quyết định cho sequence 03 và 05 là **đề xuất**, dựa trên các cờ ở mục 2 và 3.
+Bảng quyết định cuối theo đơn vị nhỏ nhất được ghi trong [decision.md](../../ket-qua/decision.md); QC tổng hợp theo từng camera × sequence trong [qc6.csv](../../ket-qua/qc6.csv).
 
 | Sequence | Đơn vị | Quyết định | Điều kiện mở lại |
 | --- | --- | --- | --- |
@@ -73,15 +73,15 @@ Bảng dưới đây ghi theo đơn vị nhỏ nhất. Quyết định cho seque
 | 01 | Track 3, frame 10–19 | Rework (`LBL`) | Đưa chiều dài về 4,35 m; hết cờ `size_drift` |
 | 01 | Phần còn lại | Release | Không |
 | 02 | Cả 3 camera, frame 0–19 | Release | Không |
-| 03 (đề xuất) | cam05, frame 0–9 | Rework (`SNS` hoặc `PRC`) | Đối chiếu thời điểm chụp và cách ghép frame, sửa độ trễ khoảng 0,2 s; hết cờ `moving_only` |
-| 03 (đề xuất) | cam05, frame 10–19 | Hold | Xe chạy vẫn lệch 5,0 px so với 2,1 px ở xe đỗ; kiểm lại độ trễ của đoạn này |
-| 03 (đề xuất) | Track 2, frame 6–9 | Rework (`LBL`) | Xoay lại hướng hộp 180°; hết cờ `yaw_flip` |
-| 03 (đề xuất) | Track 4 và 6, từ frame 12 | Rework (`LBL`) | Đổi lại ID; hết cờ `implied_speed` |
+| 03 | cam05, frame 0–9 | Rework (`SNS`) | Kiểm timestamp/ghép frame, sửa độ trễ khoảng 0,2 s; hết `moving_only` |
+| 03 | cam05, frame 10–19 | Hold (`SNS`/`PRC`) | Xác minh timestamp và ghép frame; Release sau khi xe chạy/đỗ cùng đạt ngưỡng |
+| 03 | Track 2, cam01, frame 6–9 | Rework (`LBL`) | Sửa hướng hộp 180°; hết `yaw_flip` |
+| 03 | Track 4 và 6, cam01, từ frame 12 | Rework (`LBL`) | Khôi phục ID; hết hai cờ `implied_speed` |
 | 04 | Track 5, frame 0–19 | Rework (`LBL`) | Sửa chiều dài hộp theo thân xe; hết cờ `size_plausible` |
 | 04 | Track 90, frame 4–11 | Rework (`LBL`, có thể `MDL`) | Xóa track; hết cờ `no_support` |
 | 04 | Các track còn lại | Release | Không |
-| 05 (đề xuất) | Track 3 và 8, từ frame 15 | Rework (`LBL`) | Đổi lại ID; hết cờ `implied_speed` |
-| 05 (đề xuất) | cam01, frame 12–19 | Hold (nghi `SNS`) | Người thứ hai xem lại cam01 frame 11 và 12; nếu xác nhận lệch thì hiệu chuẩn lại cam01 |
+| 05 | Track 3 và 8, cam05, frame 14→15 | Rework (`LBL`) | Khôi phục ID; hết hai cờ `implied_speed` |
+| 05 | cam01, frame 12–19 | Hold (`chưa_kiểm`) | Người thứ hai xem lại frame 11–12; nếu xác nhận lệch thì hiệu chuẩn lại |
 
 **Giới hạn.** Ở seq02, cam01 chỉ được kiểm bằng số liệu, chưa có lượt mở ảnh. Ở seq03 cam05, nhóm chưa xác định được độ trễ đến từ cảm biến (`SNS`) hay từ khâu ghép frame (`PRC`).
 
@@ -89,7 +89,7 @@ Bảng dưới đây ghi theo đơn vị nhỏ nhất. Quyết định cho seque
 
 | Thành viên | Đóng góp chính |
 | --- | --- |
-| P1 — Mai Văn Phong | Đề xuất ngưỡng và lý do; xác nhận 2 cờ của seq01 |
+| P1 — Mai Văn Phong | Đề xuất ngưỡng và lý do; không trực tiếp xác nhận ảnh trên CVAT |
 | P2 — Nguyễn Nhân Thành Long | Chạy và đối chiếu bộ kiểm tra; kiểm đối chứng seq02; chạy seq05 sau tag và xem 4 lượt |
 | P3 — Hoàng Quang Trường | Giữ nhật ký và quỹ lượt xem; viết `check_report.md`; xác nhận 4 cờ của seq03 |
 | P4 — Bạch Sỹ Núi | Xác nhận 2 cờ của seq04; viết `qc6.csv` và `decision.md` |

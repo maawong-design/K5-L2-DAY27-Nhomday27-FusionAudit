@@ -26,7 +26,7 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 - Xe đỗ track: Chưa xác nhận trên CVAT.
 - Xe chạy track: Chưa xác nhận trên CVAT.
-- Nhân chứng đang bất đồng (nếu có): Chưa xác nhận trên giao diện CVAT; API local xác nhận phiên bản 2.84.0, còn cần mở task sequence 01 và đối chiếu frame 0.
+- Nhân chứng đang bất đồng (nếu có): Chưa xác nhận trên giao diện CVAT; cần mở task sequence 01 và đối chiếu frame 0. Khi hoàn thiện hồ sơ, `http://localhost:8080` không kết nối được nên chưa thể ghi nhận lượt T1.
 
 ## Cá nhân
 
