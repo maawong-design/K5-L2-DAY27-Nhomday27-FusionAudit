@@ -8,7 +8,7 @@
 
 ## 2. Đóng góp và nhận định
 
-Tôi đối chiếu 11 lượt xem với 8 cờ. P1 dùng 1 ảnh làm mốc và 2 ảnh kiểm cờ. P2 dùng 3 ảnh đối chứng trên sequence 02. P4 kiểm 2 cờ trên cùng ảnh cam05 tại frame 7 của sequence 04. Tôi gộp hai nhận xét của P4 thành một lượt ở dòng 8, giữ kết luận cho cả track 5 và 90. Tôi dùng 4 lượt trên sequence 03. Theo nhật ký, cả 8 cờ đều đúng. Hai cờ tốc độ của track 4 và 6 cùng xuất phát từ một lần đổi ID.
+Trên sequence 01–04, tôi đối chiếu 11 lượt xem với 8 cờ. P1 dùng 1 ảnh làm mốc và 2 ảnh kiểm cờ. P2 dùng 3 ảnh đối chứng trên sequence 02. P4 kiểm 2 cờ trên cùng ảnh cam05 tại frame 7 của sequence 04. Tôi gộp hai nhận xét của P4 thành một lượt ở dòng 8, giữ kết luận cho cả track 5 và 90. Tôi dùng 4 lượt trên sequence 03. Theo nhật ký, cả 8 cờ đều đúng. Hai cờ tốc độ của track 4 và 6 cùng xuất phát từ một lần đổi ID.
 
 **Ngưỡng đề xuất giữ lại.** Trong 40 track đủ 20 frame, 24 track chậm có tốc độ trung vị cao nhất 0,75 m/s và 16 track nhanh có tốc độ thấp nhất 6,77 m/s. Mốc 1 m/s do P1 đề xuất nằm giữa hai nhóm. Với sequence 03, mốc này xếp track 1–6 vào nhóm đỗ và 7–10 vào nhóm chạy. Track 90 của sequence 04 chỉ có 8 frame nên không nằm trong mẫu 40 track.
 
@@ -25,12 +25,16 @@ Tôi đối chiếu 11 lượt xem với 8 cờ. P1 dùng 1 ảnh làm mốc và
 
 **Dấu hiệu phân biệt đáng tin nhất.** So sánh hai nhóm xe trên cùng camera qua mốc chuyển tiếp. Ở 01/cam03, cả hai nhóm cùng tăng khoảng 18 px từ frame 7 sang 8. Ở 03/cam05, trung vị theo frame của xe đỗ chỉ thay đổi từ 2,06 lên 2,29 px giữa hai nửa chuỗi, trong khi xe chạy giảm từ 12,62 xuống 4,68 px. Trường hợp đầu nghi hiệu chuẩn, trường hợp sau nghi đồng bộ.
 
+**Sau khóa.** Tôi ghi 4 lượt của P2 vào dòng 13–16 của [nhật ký](../../ket-qua/audit_log.csv), nâng tổng số ảnh đã mở lên 15/30. Tôi đối chiếu [ba cờ sequence 05](../../ket-qua/flags_holdout.csv) với nhận xét của P2. Hai cờ tốc độ đúng do track 3 và 8 đổi ID tại frame 14→15. Precision là 2/2 trên các cờ đã có kết luận.
+
+Cờ hiệu chuẩn cam01 vẫn chưa có kết luận. P2 thấy frame 12 khớp hơn frame 11 dù độ lệch của track 4 tăng từ 3 lên 14,6 px và track 8 tăng từ 6 lên 16,5 px. Tôi giữ cờ này ngoài mẫu số, phù hợp với [quyết định Hold của nhóm](../../ket-qua/decision.md) cho cam01 frame 12–19. Người thứ hai có thể xem lại hai ảnh đã mở mà không tốn thêm lượt.
+
 ## 3. Bằng chứng và điều phối
 
 - [Nhật ký](../../ket-qua/audit_log.csv), dòng 2–4 — P2 xem ảnh, P3 ghi lại. Dòng 5–7 do P1 bổ sung. Tôi tính lại các độ lệch ở frame 7 và 8, đối chiếu chiều dài track 3 và lưu ý hộp chiếu bị cắt ở mép cam03.
-- [Bảng kiểm](../../ket-qua/check_report.md) — tổng hợp bốn sequence, nêu lý do giữ ngưỡng và phân biệt cờ với lượt đối chứng.
+- [Bảng kiểm](../../ket-qua/check_report.md) — tổng hợp riêng kết quả 01–04 và kết quả kiểm tra trên sequence 05, nêu lý do giữ ngưỡng và phân biệt cờ với lượt đối chứng.
 - [Cờ 03](../../ket-qua/flags_03.csv), dòng 2–5 và [sức khỏe 03](../../ket-qua/track_health_03.csv) — đối chiếu tốc độ, yaw và khoảng frame trước khi xem ảnh.
-- Mốc 40 phút kiểm ngưỡng cùng P1. Mốc 80 phút đối chiếu nhật ký với P2 và kiểm checkpoint trước khi khóa. Mốc 95 phút kiểm kết quả hold-out sau khóa. Mốc 135 phút chuyển tình trạng chưa xác minh cho P4 để giữ Hold và nêu điều kiện kiểm lại.
+- Mốc 40 phút kiểm ngưỡng cùng P1. Mốc 80 phút đối chiếu nhật ký với P2 và kiểm checkpoint trước khi khóa. Tôi đối chiếu tag `lock-d27` tại `2b3437c` với commit kết quả `a34db46` của P2. Ngưỡng giữ nguyên và kết quả sequence 05 được ghi sau khóa.
 - AI hỗ trợ tổng hợp CSV, đọc mã và soạn báo cáo. Đã chạy lại checker trên 01–04 và đối chiếu đủ 8 tệp kết quả. Các số đo P2 tính lại lần lượt là 18,72 px, 7,56 px và 8,10 px. Chỉ tính các cờ có kết luận từ người xem trong nhật ký. Không đưa ảnh vào AI.
 
 ## 4. Exit ticket
