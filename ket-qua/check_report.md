@@ -1,8 +1,8 @@
-# Kiểm tra cờ Camera–LiDAR · Sequence 01–04
+# Kiểm tra cờ Camera–LiDAR · Sequence 01–05
 
-**Người xem xác nhận đúng 8/8 cờ trên 11 lượt mở ảnh.** Sequence 01 có 2 cờ, sequence 03 có 4 và sequence 04 có 2. Sequence 02 chỉ có lượt đối chứng. Precision dựa trên [nhật ký](audit_log.csv), không đo được số lỗi bỏ sót. P2 đã cập nhật cờ 01 và 04. Kết luận cho [bốn cờ 03](flags_03.csv) nằm ở dòng 9–12 của nhật ký.
+**Trên sequence 01–04, người xem xác nhận đúng 8/8 cờ trên 11 lượt mở ảnh.** Sequence 01 có 2 cờ, sequence 03 có 4 và sequence 04 có 2. Sequence 02 chỉ có lượt đối chứng. Precision dựa trên [nhật ký](audit_log.csv), không đo được số lỗi bỏ sót. P2 đã cập nhật cờ 01, 03 và 04. Kết luận cho [bốn cờ 03](flags_03.csv) nằm ở dòng 9–12 của nhật ký.
 
-## Kết quả theo luật
+## Kết quả theo luật trên sequence 01–04
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Vị trí và số đo |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
@@ -112,10 +112,17 @@ P4 kiểm cam05 tại frame 7. [Hai nhận xét ban đầu](https://github.com/m
 
 P3 đã chạy lại bộ kiểm trên gói practice cho 01–04. Bốn bảng sức khỏe và bốn tệp cờ khớp bản nhóm trước khi đánh dấu xác nhận. Cả ba số đo P2 đều khớp sau khi làm tròn một chữ số thập phân. Các phép tính trên dùng JSON, PCD và số đo của checker, không phát sinh lượt xem ảnh.
 
-## Quỹ xem và điều kiện khóa
+## Sequence 05 · Kết quả sau khóa
 
-Đã ghi 11/30 lượt, còn 19 theo nhật ký. Sequence 01, 02, 03, 04 lần lượt dùng 3, 3, 4, 1 lượt. Track 6 của sequence 01 đã dùng 2/3 lượt. Các track khác trong nhật ký dùng một lượt mỗi track. Giới hạn là 10 lượt/sequence và 3 lượt/track. Chỉ tính một lần cho cùng sequence, frame và camera.
+Tag `lock-d27` trỏ tới commit `2b3437c`. Ngưỡng không đổi sau khóa. P2 ghi nhận 4 lượt tại dòng 13–16 của [nhật ký](audit_log.csv). Trong [3 cờ hold-out](flags_holdout.csv), 2 cờ có kết luận và đều đúng. Precision trên các cờ đã kết luận là **2/2**. Cờ hiệu chuẩn vẫn để trống cả `checked` và `correct` vì quan sát và số đo chưa thống nhất.
 
-Trước khi gắn `lock-d27`, đối chiếu bốn dòng của `flags_03.csv` với kết luận P3, kiểm tra đủ các tệp T1–T3 và chạy checkpoint `flags`. Giữ 19 lượt còn lại cho sequence 05.
+| Luật | Ảnh đối chiếu | Kết quả |
+| --- | --- | --- |
+| implied_speed | cam05, frame 14→15 | Đúng 2/2. Track 3 và 8 đổi ID. Giữ ID cho bước nhảy 9,46 m và 9,09 m trong 0,1 s. Ghép chéo còn 0,04 m và 0,65 m. |
+| calib_step | cam01, frame 11→12 | Chưa kết luận. Thay đổi 0,75° vượt ngưỡng 0,5°. Độ lệch track 4 tăng từ 3 lên 14,6 px và track 8 từ 6 lên 16,5 px, nhưng P2 thấy frame 12 khớp hơn. Giữ Hold cho cam01 frame 12–19, chờ người thứ hai đối chiếu lại hai ảnh. |
+
+## Quỹ xem sau khóa
+
+Đã dùng **15/30 lượt**, còn 15. Sequence 01–05 lần lượt dùng 3, 3, 4, 1 và 4 lượt. Track 6 của sequence 01 và track 8 của sequence 05 dùng 2 lượt mỗi track. Không track nào vượt 3 lượt và không sequence nào vượt 10 lượt. Xem lại cùng ảnh không tính thêm lượt.
 
 Nguồn gồm [ngưỡng](thresholds.yaml), [cờ 01](flags_01.csv), [02](flags_02.csv), [03](flags_03.csv), [04](flags_04.csv), [sức khỏe 03](track_health_03.csv) và [mã bộ kiểm tra](../scripts/fusion_checks_l2.py).

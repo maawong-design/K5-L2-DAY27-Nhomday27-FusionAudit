@@ -10,3 +10,7 @@ sequence_03,6,8,cam05,P3,"Kiểm moving_only, so xe chạy 8 với xe đỗ 6","
 sequence_03,6,2,cam01,P3,"Kiểm yaw_flip, so hướng hộp với đầu xe",ĐÚNG — track 2 đảo hướng. Yaw thay đổi 180° ở frame 6.
 sequence_03,11,4,cam01,P3,Lấy mốc cho hai cờ implied_speed của track 4 và 6,"Trước bước nhảy, track 4 ở bên trái track 6. Dùng hai xe này đối chiếu frame 12."
 sequence_03,12,6,cam01,P3,Đối chiếu ID hai xe với frame 11,"ĐÚNG cả hai cờ implied_speed — hai xe đổi ID 4 và 6 cho nhau. Tốc độ tính theo ID lần lượt 84,46 và 84,44 m/s."
+sequence_05,11,4,cam01,P2,"Mốc trước cờ calib_step cam01, frame 12–19","Quan sát: khung lệch nhiều hơn frame 12. Trái với số đo: track 4 (đỗ) lệch 3 px, track 8 (chạy) lệch 6 px."
+sequence_05,12,8,cam01,P2,"Kiểm cờ calib_step cam01, frame bắt đầu 12–19; so với frame 11","CHƯA XÁC NHẬN: quan sát lệch nhẹ và khớp hơn frame 11, trái với số đo (track 4: 14,6 px; track 8: 16,5 px; cả 9 hộp cùng lệch trái 11–19 px). Cần người thứ hai xem lại."
+sequence_05,14,3,cam05,P2,"Mốc trước cờ implied_speed track 3 và 8, frame 14→15","Track 3 là xe đỗ bên phải đường, track 8 là xe chạy bên trái. Dùng để đối chiếu frame 15."
+sequence_05,15,8,cam05,P2,"Đối chiếu ID hai xe với frame 14","ĐÚNG cả hai cờ implied_speed: track 3 và 8 đổi ID cho nhau, hộp vẫn ôm đúng xe. Giữ ID thì nhảy 9,46 m và 9,09 m trong 0,1 s; ghép chéo còn 0,04 m và 0,65 m."
