@@ -23,7 +23,10 @@
 - `ket-qua/audit_log.csv` dòng 2–4: ba lượt reviewer P2 trên seq02 (frame 10/track 8/cam03, frame 11/track 1/cam05, frame 1/track 7/cam03). P3 ghi theo mô tả của tôi. Seq02 dùng 3/10 lượt, không lỗi nào được xác nhận → đề xuất **Release** cả ba camera của seq02.
 - `ket-qua/track_health_01..04.csv` và `ket-qua/flags_01..04.csv`: tôi chạy lại và đối chiếu khớp với bản trong repo.
 - Bảng trung vị xe đỗ / xe chạy cho seq01 cam03 và seq03 cam05 gửi P3 để đưa vào `ket-qua/check_report.md`.
-- Còn phụ trách: cột `checked` và `correct` trong `flags_0N.csv` sau khi nhóm xem cờ, và chạy `sequence_05` đúng một lần sau tag `lock-d27` để tạo `flags_holdout.csv`.
+- Cột `checked` và `correct` trong `flags_01`, `flags_03`, `flags_04`: tôi điền theo kết luận của P1, P3 và P4 trong `audit_log.csv`. Kết quả 8/8 cờ đúng.
+- `ket-qua/flags_holdout.csv`: chạy `sequence_05` một lần sau tag `lock-d27` với ngưỡng đã khóa, ra 3 cờ. Tôi xem 4 lượt trên CVAT (cam01 frame 11, 12 và cam05 frame 14, 15):
+  - Track 3 và 8, `implied_speed` ở frame 14→15: **đúng**, hai xe đổi ID cho nhau. Lần xem đầu tôi không nhận ra, vì hộp vẫn ôm đúng xe. Đối chiếu vị trí theo `track_id` (giữ ID nhảy 9,46 m và 9,09 m, ghép chéo còn 0,04 m và 0,65 m) rồi xem lại thì mới thấy số track đổi chỗ.
+  - cam01, `calib_step` ở frame 12–19: **chưa xác nhận**. Số đo cho thấy xe đỗ tăng từ 2,3 lên 13,4 px và xe chạy từ 2,1 lên 12,4 px, nhưng khi xem ảnh tôi thấy frame 12 khớp hơn frame 11. Vì hai nguồn trái nhau nên tôi để trống cờ và đề xuất **Hold** đến khi có người thứ hai xem lại.
 - Dùng AI: AI hỗ trợ viết script đo số liệu (độ lệch theo camera, IoU, vị trí hộp chiếu), đọc mã checker và soạn báo cáo. Mọi con số được đối chiếu bằng cách chạy lại script của repo. Mọi kết luận về ảnh trong báo cáo là do tôi tự xem trên CVAT.
 
 ## 4. Exit ticket (3 câu)
