@@ -5,7 +5,7 @@
 - Tên nhóm (mã nhóm):
 - Lớp / Level:
 - Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Repo nhóm: https://github.com/maawong-design/K5-L2-DAY27-Nhomday27-FusionAudit
 
 ## Thành viên
 
